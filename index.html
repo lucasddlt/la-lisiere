@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Lisière — par Elisa</title>
+<meta name="description" content="La Lisière — loft privé et studio de tatouage. Projet d'architecture intérieure d'Elisa : une frontière douce qui distingue les espaces sans les isoler.">
+<meta name="theme-color" content="#f0ede6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23783d3a'/%3E%3Cpath d='M14 50V14h7v29h12v7zM36 50V14h7v29h12v7z' fill='%23f0ede6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE   un site de studio d'architecture : sobre, aéré, mais qui bouge comme un lieu qu'on traverse
+   IDEA    la lisière : chaque section est une pièce du loft ; on passe de l'une à l'autre par un seuil doux
+   PICTURE des fonds de couleur vivants, tirés des images de chaque partie, et des rideaux qui s'ouvrent
+   COLOUR  beige #f0ede6 et brun #783d3a de la présentation, puis les teintes de chaque planche
+   TYPE    Archivo Black (titres, comme l'original) + Archivo Narrow (texte) + Instrument Serif (accents) */
+@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo Narrow";font-weight:400;src:url(fonts/archivo-narrow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo Narrow";font-weight:400;font-style:italic;src:url(fonts/archivo-narrow-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo Narrow";font-weight:700;src:url(fonts/archivo-narrow-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#f0ede6}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#582308}
+@property --c1{syntax:'<color>';inherits:true;initial-value:#dcb8a4}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#efe2d0}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#cf9f86}
+:root{--bg:#f0ede6;--ink:#582308;--c1:#dcb8a4;--c2:#efe2d0;--c3:#cf9f86;--brun:#783d3a;
+  --ease:cubic-bezier(.2,.65,.15,1);--ease2:cubic-bezier(.75,0,.2,1);
+  --black:"Archivo Black",Impact,"Arial Black",sans-serif;--narrow:"Archivo Narrow","Arial Narrow",sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --ink2:color-mix(in srgb,var(--ink) 72%,transparent);--line:color-mix(in srgb,var(--ink) 22%,transparent);
+  transition:--bg 1.1s ease,--ink .9s ease,--c1 1.5s ease,--c2 1.7s ease,--c3 1.9s ease;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--narrow);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.s{font-family:var(--serif);font-weight:400}
+em.s,.s em{font-style:italic}
+h3{font:400 clamp(19px,1.6vw,23px)/1.15 var(--black);margin:0 0 .45em;letter-spacing:.005em}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{width:min(1240px,100% - 2 * max(5vw,18px));margin-inline:auto}
+section,footer{position:relative}
+.t{font:400 clamp(38px,6vw,84px)/.92 var(--black);text-transform:uppercase;margin:0 0 .55em;letter-spacing:-.01em}
+.t.sm{font-size:clamp(30px,3.6vw,50px)}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(28px,4vw,56px)}
+.sh .t{margin:0}
+.hint{font-size:clamp(19px,1.7vw,24px);line-height:1.2;max-width:22em;margin:0;color:var(--ink2)}
+.hint .tc{display:none}
+@media (hover:none){.hint .hv{display:none}.hint .tc{display:inline}}
+
+/* ambiance : trois nappes de couleur qui dérivent */
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg);pointer-events:none}
+.amb i{position:absolute;width:78vmax;height:78vmax;border-radius:50%;opacity:.62;will-change:transform}
+.amb .b1{background:radial-gradient(closest-side,var(--c1),transparent);left:-26vmax;top:-30vmax;animation:d1 24s ease-in-out infinite alternate}
+.amb .b2{background:radial-gradient(closest-side,var(--c2),transparent);right:-30vmax;top:-6vmax;animation:d2 31s ease-in-out infinite alternate}
+.amb .b3{background:radial-gradient(closest-side,var(--c3),transparent);left:8vmax;bottom:-46vmax;animation:d3 37s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(22vmax,18vmax) scale(1.18)}}
+@keyframes d2{to{transform:translate(-20vmax,24vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(16vmax,-22vmax) scale(1.12)}}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* apparitions */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-img>*{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--ease2) var(--d,0s)}
+.js .rv-img.in>*{clip-path:inset(0 0 0 0)}
+.js .rv-img.paper{opacity:0;transition:opacity .8s ease}
+.js .rv-img.paper.in{opacity:1}
+.ttl .ln{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+.ttl .ln>span{display:block}
+.js .ttl .ln>span{transform:translateY(108%);transition:transform 1.15s var(--ease)}
+.js .ttl .ln:nth-child(2)>span{transition-delay:.09s}
+.js .ttl.in .ln>span{transform:none}
+
+/* en-tête */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px max(4vw,16px);pointer-events:none}
+.top>*{pointer-events:auto}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .6s ease}
+.top.on::before{opacity:1}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:400 15px/1 var(--black);letter-spacing:.08em;text-transform:uppercase}
+.brand em{font-size:18px}
+.menu-btn{all:unset;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:10px;font:700 14px/1 var(--narrow);letter-spacing:.04em;padding:10px 0;min-height:24px}
+.menu-btn i{width:22px;height:8px;border-block:1.5px solid currentColor;transition:transform .5s var(--ease),height .5s var(--ease)}
+.menu-btn[aria-expanded=true] i{height:0;border-bottom:0;transform:rotate(180deg)}
+.menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:1.5px}
+.prog i{display:block;height:100%;width:100%;background:var(--ink);opacity:.5;transform-origin:0 50%;transform:scaleX(var(--pg,0))}
+.js .top{opacity:0;transition:opacity 1s ease 1.6s}
+.js .ready .top,.ready .top{opacity:1}
+.menu{position:fixed;inset:0;z-index:45;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;padding:80px 6vw 40px;overflow:auto}
+.menu[hidden]{display:none}
+.menu ol{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:6vw}
+.menu li{break-inside:avoid;opacity:0;transform:translateY(12px);animation:mi .7s var(--ease) forwards;animation-delay:calc(var(--k,0) * 35ms)}
+@keyframes mi{to{opacity:1;transform:none}}
+.menu a{display:block;font-size:clamp(26px,3.2vw,42px);line-height:1.15;padding:6px 0;text-decoration:none}
+.menu a:hover span,.menu a:focus-visible span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* accueil */
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:end;padding:120px 0 clamp(40px,7vh,80px);overflow:hidden}
+.hero-in{width:min(1360px,100% - 2 * max(4vw,16px));margin-inline:auto}
+.kicker{font:400 clamp(12px,1vw,14px)/1 var(--black);letter-spacing:.14em;text-transform:uppercase;margin:0 0 2vh}
+.mega{font:400 clamp(70px,17.5vw,280px)/.82 var(--black);text-transform:uppercase;color:var(--brun);margin:0 0 4vh;letter-spacing:-.02em}
+.mega .ln{display:block;overflow:hidden;padding-top:.06em}
+.mega .ln:nth-child(2){padding-left:12vw}
+.mega .ln>span{display:block}
+.js .mega .ln>span{transform:translateY(105%);transition:transform 1.5s var(--ease) 1s}
+.js .mega .ln:nth-child(2)>span{transition-delay:1.12s}
+.ready .mega .ln>span{transform:none}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 60px;align-items:flex-end}
+.lede{font-size:clamp(22px,2.3vw,34px);line-height:1.12;max-width:20em;margin:0}
+.by{font-size:15px;margin:0;text-align:right;line-height:1.4}
+.by em{font-size:28px}
+.by span{color:var(--ink2)}
+.js .hero-foot>*{opacity:0;transform:translateY(16px);transition:opacity 1.2s ease 1.7s,transform 1.4s var(--ease) 1.7s}
+.ready .hero-foot>*{opacity:1;transform:none}
+.cue{position:absolute;left:50%;bottom:22px;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center}
+.cue i{width:1.5px;height:40px;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 40% no-repeat;opacity:.6;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{background-position:0 -20px}100%{background-position:0 60px}}
+.curtain{position:absolute;top:0;bottom:0;width:50.4%;z-index:6;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,0) 28%,rgba(255,220,200,.10) 48%,rgba(0,0,0,0) 66%,rgba(0,0,0,.3)) 0 0/38px 100%,
+    linear-gradient(180deg,rgba(0,0,0,.18),transparent 18%,transparent 80%,rgba(0,0,0,.32)),#6f2f2b;
+  transition:transform 2.3s var(--ease2) .35s;will-change:transform}
+.curtain.l{left:0;transform-origin:0 50%;box-shadow:10px 0 30px rgba(40,10,5,.25)}
+.curtain.r{right:0;transform-origin:100% 50%;box-shadow:-10px 0 30px rgba(40,10,5,.25)}
+.hero.open .curtain{transform:scaleX(.035)}
+.no-js .hero .curtain{transform:scaleX(.035)}
+
+/* la limite libérée */
+.statement{height:210vh}
+.statement .pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 60px}
+.tag{font-size:clamp(20px,1.8vw,26px);margin:0 0 3vh;color:var(--ink2)}
+.big{font-size:clamp(34px,5.2vw,82px);line-height:1.02;margin:0 0 5vh;max-width:17em;letter-spacing:-.01em}
+.big .w{opacity:.16;transition:opacity .5s ease,color .5s}
+.big .w.on{opacity:1}
+.no-js .big .w{opacity:1}
+.sub{font-size:clamp(18px,1.5vw,21px);max-width:34em;margin:0 0 0 auto}
+.sub em{font-size:1.3em;line-height:1}
+
+/* fiche cliente */
+.cliente{padding:clamp(80px,12vw,170px) 0 clamp(40px,6vw,80px)}
+.fc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,100px);align-items:center}
+.portrait{margin:0;overflow:hidden;aspect-ratio:665/1000;border-radius:2px}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.fct p{max-width:34em;color:var(--ink2)}
+.who{font-size:clamp(22px,2.1vw,30px)!important;color:var(--ink)!important;margin-bottom:1.1em}
+.marquee{overflow:hidden;margin-top:clamp(60px,9vw,130px);border-block:1px solid var(--line);padding:2.2vw 0}
+.mq{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq>div{display:flex;align-items:center;flex:none}
+.mq span{font:400 clamp(34px,5.4vw,80px)/1 var(--black);text-transform:uppercase;padding:0 .35em;white-space:nowrap}
+.mq span.o{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.mq i{font-style:normal;font:400 clamp(26px,3vw,40px) var(--serif);opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .mq{animation-play-state:paused}
+
+/* double enjeu */
+.enjeu{padding:clamp(90px,12vw,170px) 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-bottom:clamp(80px,10vw,150px)}
+.pane{position:relative;background:color-mix(in srgb,#783d3a 20%,transparent);border-radius:6px;padding:clamp(24px,3vw,44px);transition:transform .6s var(--ease),background-color .5s,box-shadow .6s var(--ease)}
+.pane:hover{transform:translateY(-6px);background:color-mix(in srgb,#783d3a 28%,transparent);box-shadow:0 30px 60px -36px rgba(88,35,8,.55)}
+.pn{display:block;font-size:clamp(64px,7vw,104px);line-height:.8;font-style:italic;margin-bottom:.25em;color:var(--brun)}
+.pane h3{font-size:clamp(21px,2vw,27px);max-width:16em}
+.pane p{color:var(--ink2);margin:0;max-width:36em}
+.principe{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px clamp(30px,6vw,90px)}
+.principe .t{grid-column:1;grid-row:1/3}
+.pl{font-size:clamp(25px,2.6vw,38px);line-height:1.12;margin:0 0 1.2em}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
+.pcols p{color:var(--ink2);font-size:16px;margin:0;border-top:1px solid var(--line);padding-top:14px}
+
+/* usages : accordéon de couleurs */
+.usages{padding:clamp(90px,12vw,170px) 0}
+.acc{list-style:none;margin:0;padding:0;display:flex;gap:10px;height:min(74vh,700px)}
+.acc-i{position:relative;flex:1 1 0;overflow:hidden;border-radius:4px;cursor:pointer;transition:flex-grow .9s var(--ease);outline-offset:4px}
+.acc-i.act{flex-grow:4.2}
+.acc-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease),filter .8s}
+.acc-i:not(.act) img{filter:saturate(.75) brightness(.86)}
+.acc-i.act img{transform:scale(1)}
+.acc-i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,10,5,.72));opacity:.55;transition:opacity .8s}
+.acc-i.act::after{opacity:1}
+.acc-v{position:absolute;left:50%;bottom:22px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:400 clamp(16px,1.4vw,21px)/1 var(--black);text-transform:uppercase;color:#f6efe6;white-space:nowrap;transition:opacity .4s}
+.acc-i.act .acc-v{opacity:0}
+.acc-t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2.4vw,34px);color:#f6efe6;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .8s var(--ease)}
+.acc-i.act .acc-t{opacity:1;transform:none;transition-delay:.35s}
+.acc-t h3{font-size:clamp(24px,2.4vw,34px);text-transform:uppercase}
+.acc-t p{margin:0;max-width:30em;font-size:16px;color:rgba(246,239,230,.88)}
+
+/* espaces : défilement horizontal */
+.hs{height:auto}
+.hs .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:70px}
+.tw{flex:1;align-self:stretch;display:flex;align-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}
+.hs-side{flex:none;width:clamp(120px,15vw,230px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding-left:max(2vw,12px)}
+.vt{font:400 clamp(30px,4.2vw,62px)/.9 var(--black);text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);margin:0;white-space:nowrap}
+.cnt{font-size:22px;margin:0;color:var(--ink2)}
+.cnt b{font-weight:400;color:var(--ink);font-size:30px}
+.track{display:flex;align-items:center;gap:clamp(22px,3.2vw,52px);padding:0 8vw 0 clamp(40px,5vw,80px);will-change:transform}
+.hc{flex:none;width:clamp(240px,25vw,380px);margin:0}
+.hc .ph{overflow:hidden;border-radius:3px;aspect-ratio:4/5;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hc .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.hc:hover .ph img{transform:scale(1.11)}
+.hc figcaption{padding-top:16px;font-size:15.5px;line-height:1.45;color:var(--ink2);min-height:9.5em}
+.hc figcaption b{display:block;font:400 clamp(18px,1.5vw,22px)/1.15 var(--black);color:var(--ink);margin-bottom:6px}
+.hn{float:right;font-size:24px;font-style:italic;color:var(--ink);margin-left:10px}
+.hc:nth-child(even){margin-top:8vh}
+.hs-end{flex:none;font-size:clamp(26px,2.6vw,40px);font-style:italic;padding-right:4vw;max-width:9em;line-height:1.05}
+.hc .ph{transition:box-shadow .8s var(--ease)}
+.hc.cur .ph{box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c1) 90%,#000)}
+
+/* carte visuelle et sonore : dispositifs vivants */
+.disp{padding:clamp(90px,12vw,170px) 0}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
+.dv h3{margin-top:18px;font-size:clamp(19px,1.5vw,22px)}
+.dv .sub{font-size:20px;line-height:1.15;margin:-.2em 0 .6em;color:var(--ink)}
+.dv p{font-size:15.5px;color:var(--ink2);margin:0}
+.demo{all:unset;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:3px;isolation:isolate}
+.demo:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.demo img{width:100%;height:100%;object-fit:cover}
+.fx{position:absolute;inset:0;pointer-events:none}
+.frost{backdrop-filter:blur(16px) saturate(.6) brightness(1.08);-webkit-backdrop-filter:blur(16px) saturate(.6) brightness(1.08);background:rgba(238,232,224,.32);opacity:0;transition:opacity 1.3s ease;display:grid;place-items:center}
+.frost span{font:italic 400 22px var(--serif);color:#5a2b22;opacity:.8}
+.shut .frost{opacity:1}
+.drape i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(255,200,160,.14) 50%,rgba(0,0,0,0) 68%,rgba(0,0,0,.38)) 0 0/22px 100%,#6a2410;transform:scaleX(.05);transition:transform 1.4s var(--ease2)}
+.drape i:first-child{left:0;transform-origin:0 50%}
+.drape i:last-child{right:0;transform-origin:100% 50%}
+.shut .drape i{transform:none}
+.door{overflow:hidden}
+.door i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 3px,rgba(0,0,0,.05) 3px 7px),linear-gradient(90deg,#6b4c37,#8f6c53 55%,#7a5a43);box-shadow:inset -1px 0 0 rgba(0,0,0,.25);transform:translateX(-101%);transition:transform 1.3s var(--ease2)}
+.door i::after{content:"";position:absolute;right:14px;top:50%;width:3px;height:56px;margin-top:-28px;background:rgba(30,15,8,.45);border-radius:2px}
+.shut .door i{transform:none}
+.slats{display:flex;perspective:600px}
+.slats i{flex:1;background:linear-gradient(90deg,#d9dcdb,#a9adab 45%,#eef0ef 55%,#9ea3a1);transform:rotateY(84deg);opacity:.0;transition:transform 1.2s var(--ease),opacity .9s;transition-delay:calc(var(--i,0) * 50ms)}
+.slats i:nth-child(1){--i:0}.slats i:nth-child(2){--i:1}.slats i:nth-child(3){--i:2}.slats i:nth-child(4){--i:3}.slats i:nth-child(5){--i:4}.slats i:nth-child(6){--i:5}.slats i:nth-child(7){--i:6}
+.shut .slats i{transform:rotateY(0);opacity:1}
+
+/* carte des matières */
+.mat{padding:clamp(90px,12vw,170px) 0}
+.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.smp:nth-child(even){margin-top:clamp(0px,6vw,90px)}
+.chip{overflow:hidden;border-radius:999px 999px 4px 4px;aspect-ratio:2/3;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.chip img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--ease)}
+.smp:hover .chip,.smp:focus-visible .chip{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.smp:hover .chip img{transform:scale(1.12)}
+.smp h3{margin-top:18px;font-size:clamp(17px,1.35vw,20px)}
+.smp p{font-size:15px;color:var(--ink2);margin-bottom:.6em}
+.smp .spec{font-size:18px;line-height:1.2;color:var(--ink)}
+.smp{outline-offset:6px}
+
+/* lumière */
+.lum{padding:clamp(90px,12vw,170px) 0;overflow:hidden}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(255,170,90,.16),rgba(255,120,60,.05) 40%,transparent 70%);transition:background .2s}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,46px)}
+.lph{overflow:hidden;border-radius:3px;aspect-ratio:5/6}
+.lph img{width:100%;height:100%;object-fit:cover;filter:brightness(var(--lb,.5)) saturate(.9);transition:filter .5s ease,transform 1.3s var(--ease)}
+.lt:hover .lph img{transform:scale(1.05)}
+.lt h3{margin-top:20px;transition:text-shadow .6s;text-shadow:0 0 calc(var(--lg,0) * 28px) rgba(255,170,90,calc(var(--lg,0) * .7))}
+.lt p{color:var(--ink2);font-size:15.5px}
+
+/* salons */
+.salons{padding:clamp(90px,12vw,170px) 0}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,90px) clamp(22px,4vw,60px)}
+.sl:nth-child(even){margin-top:clamp(0px,9vw,140px)}
+.tilt{perspective:900px}
+.sph{overflow:hidden;border-radius:3px;aspect-ratio:4/3;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease);box-shadow:0 30px 60px -40px rgba(30,20,15,.45)}
+.sph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.stx{padding-top:20px;max-width:34em}
+.stx h3{font-size:clamp(24px,2.4vw,34px);text-transform:uppercase;margin:0}
+.where{font-size:20px;color:var(--ink2);margin:.1em 0 .6em}
+.stx p:not(.where){font-size:16px;color:var(--ink2)}
+.stx blockquote{margin:.4em 0 0;font-size:clamp(22px,2vw,28px);line-height:1.15;color:var(--ink);font-style:italic;border-left:1.5px solid var(--ink);padding-left:16px}
+
+/* autres références */
+.refs{padding:clamp(90px,12vw,170px) 0}
+.pj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,4vw,60px);padding:clamp(22px,3vw,38px) 0;border-top:1px solid var(--line);align-items:center;outline-offset:4px}
+.pj:last-child{border-bottom:1px solid var(--line)}
+.pjt h3{font-size:clamp(21px,2vw,29px);margin:0;transition:transform .6s var(--ease)}
+.pjt p{margin:0;font-size:16px;color:var(--ink2)}
+.pjt .where{font-size:19px;margin:.15em 0 .5em}
+.pji{display:flex;gap:10px;height:clamp(110px,13vw,190px)}
+.pji img{height:100%;width:auto;flex:1 1 0;object-fit:cover;border-radius:2px;filter:grayscale(.55);transition:flex-grow .9s var(--ease),filter .7s}
+.pj:hover .pji img,.pj:focus-within .pji img{filter:none}
+.pj:hover .pji img:hover{flex-grow:1.8}
+.pj:hover h3{transform:translateX(10px)}
+
+/* pistes */
+.pistes{padding:clamp(90px,12vw,170px) 0}
+.ptabs{display:flex;gap:8px}
+.pt{all:unset;cursor:pointer;width:62px;height:62px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:28px;font-style:italic;transition:background .4s,color .4s}
+.pt span{font-family:var(--serif);font-style:italic}
+.pt.on{background:var(--ink);color:var(--bg)}
+.pt:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.pp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(30px,5vw,70px);align-items:start}
+.pp[hidden]{display:none}
+.pp.on .ppt>*,.pp.on .ppi{animation:pin .9s var(--ease) both}
+.pp.on .ppi{animation-delay:.1s}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+.pn{color:var(--brun)}
+.ppt .pn{font-size:clamp(70px,8vw,120px);line-height:.8;margin:0 0 .15em;font-style:italic}
+.ppt h3{font-size:clamp(22px,2vw,28px);text-transform:uppercase}
+.refs-h{font:700 13px var(--narrow);letter-spacing:.08em;text-transform:uppercase;margin:1.6em 0 .6em;color:var(--ink2)}
+.ppt ul{list-style:none;margin:0 0 26px;padding:0}
+.ppt li{font-size:15.5px;line-height:1.45;padding:10px 0;border-top:1px solid var(--line);color:var(--ink2)}
+.ppt li b{color:var(--ink)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:40px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:9px 16px;border-radius:40px;font:700 14px var(--narrow);transition:background .4s,color .4s}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ppi{position:relative;display:grid;background:#fff;border-radius:3px;box-shadow:0 30px 70px -40px rgba(43,36,33,.5);overflow:hidden}
+.ppi img{grid-area:1/1;width:100%;height:100%;object-fit:contain;transition:opacity .8s ease,transform 1.2s var(--ease)}
+.ppi img+img{opacity:0;transform:scale(1.03)}
+.ppi[data-v="1"] img:first-child{opacity:0;transform:scale(.97)}
+.ppi[data-v="1"] img+img{opacity:1;transform:none}
+
+/* la lisière */
+.lis{padding:clamp(90px,12vw,170px) 0}
+.lis-t{font:400 clamp(64px,14vw,210px)/.85 var(--black);text-transform:uppercase;margin:0 0 .25em;letter-spacing:.02em}
+.lis-d{font-size:clamp(24px,2.6vw,38px);line-height:1.12;max-width:22em;margin:0 0 clamp(40px,6vw,90px)}
+.lis-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,6vw,90px);align-items:center}
+.diag{margin:0;background:#fff;padding:clamp(10px,1.5vw,20px);border-radius:3px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.js .diag img{clip-path:circle(0% at 70% 46%);transition:clip-path 2.2s var(--ease2)}
+.js .diag.in img{clip-path:circle(150% at 70% 46%)}
+.lis-x p{color:var(--ink2);max-width:32em}
+.lis-x .last{font-size:clamp(22px,2vw,28px);line-height:1.18;color:var(--ink)}
+
+/* schéma et plan */
+.plan{padding:clamp(90px,12vw,170px) 0}
+.paper{margin:0;background:#fff;border-radius:3px;box-shadow:0 30px 70px -40px rgba(88,35,8,.45);padding:clamp(8px,1.2vw,16px)}
+.schema{margin-bottom:clamp(80px,10vw,150px)}
+.sg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(30px,5vw,70px);align-items:end}
+.key{list-style:none;margin:0;padding:0}
+.key li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.key i{flex:none;width:26px;height:16px;border-radius:3px}
+.key .k-black{background:#1d1b1a;transform:skewX(-20deg)}
+.key .k-dots{background:radial-gradient(circle,#1d1b1a 1.2px,transparent 1.6px) 0 0/5px 5px}
+.key .k-dash{background:linear-gradient(90deg,#1d1b1a 55%,transparent 0) 0 50%/7px 1.5px repeat-x}
+.key .k-wave{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cpath d='M0 8q3.25-5 6.5 0t6.5 0 6.5 0 6.5 0' fill='none' stroke='%231d1b1a' stroke-width='1.4'/%3E%3C/svg%3E")}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-1.5em 0 26px}
+.filters button{all:unset;cursor:pointer;border:1.5px solid var(--ink);border-radius:40px;padding:9px 16px;font:700 14px var(--narrow);transition:background .4s,color .4s}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(30px,5vw,70px);align-items:center}
+.planfig{position:relative}
+.planfig img{width:100%}
+.mk{all:unset;cursor:pointer;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:var(--brun);color:#f6eee6;font:700 13px var(--narrow);box-shadow:0 0 0 4px rgba(255,255,255,.8);transition:transform .45s var(--ease),opacity .45s,background .4s}
+.mk::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--brun);opacity:0}
+.mk.on{transform:scale(1.35);z-index:2}
+.mk.on::after{animation:ping 1.4s var(--ease) infinite}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+.planfig[data-f=pro] .mk[data-g=perso],.planfig[data-f=perso] .mk[data-g=pro]{opacity:.18;transform:scale(.8)}
+.mk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.legend{list-style:none;margin:0;padding:0;columns:1}
+.legend li{display:flex;align-items:center;gap:14px;padding:8px 6px;border-top:1px solid var(--line);font:700 16px var(--narrow);text-transform:uppercase;letter-spacing:.02em;cursor:default;transition:opacity .4s,background .3s,padding .4s var(--ease)}
+.legend .num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--brun);font-size:12px;color:var(--brun)}
+.legend li.on{background:color-mix(in srgb,var(--brun) 12%,transparent);padding-left:14px}
+.legend li.on .num{background:var(--brun);color:#f6eee6}
+.legend.f-pro li[data-g=perso],.legend.f-perso li[data-g=pro]{opacity:.3}
+
+/* perspectives et coupes */
+.persp{padding:clamp(90px,12vw,170px) 0 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px);align-items:center;margin-bottom:clamp(80px,10vw,150px)}
+.sheet{margin:0;background:#fff;padding:clamp(8px,1vw,14px);box-shadow:0 30px 60px -36px rgba(59,42,30,.55);transform:rotate(var(--r,0deg));transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.js .sheet.rv{transform:translateY(26px) rotate(var(--r,0deg))}
+.js .sheet.rv.in{transform:rotate(var(--r,0deg))}
+.sheet:hover,.js .sheet.rv.in:hover{transform:rotate(0) scale(1.02);box-shadow:0 40px 80px -36px rgba(59,42,30,.6)}
+.sheet img{width:100%}
+.finale{position:relative;margin:0;overflow:hidden;background:#1d140e}
+.finale img{width:100%;height:auto}
+.finale .curtain{transition:none;z-index:2}
+
+/* pied de page */
+.foot{background:transparent;padding:clamp(70px,10vw,140px) 0 50px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px}
+.fl{font:400 clamp(56px,11vw,170px)/.85 var(--black);text-transform:uppercase;margin:0}
+.fr{text-align:right;font-size:16px;margin-left:auto}
+.fr .s{font-size:24px;line-height:1.15;margin-bottom:.4em}
+.fr a{font-weight:700;text-underline-offset:5px}
+
+/* zoom */
+[data-zoom]:not([data-nozoom]){cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;cursor:zoom-out}
+.lb.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+.lb img{max-width:92vw;max-height:86vh;width:auto;height:auto;object-fit:contain;box-shadow:0 40px 90px -40px rgba(0,0,0,.6);transform:scale(.95);transition:transform .7s var(--ease)}
+.lb.open img{transform:none}
+.lb p{position:absolute;bottom:16px;margin:0;font-size:14px;color:var(--ink2)}
+
+/* écrans moyens et téléphones */
+@media (max-width:1000px){
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .smp:nth-child(even){margin-top:0}
+  .pcols{grid-template-columns:1fr}
+  .principe{grid-template-columns:1fr}
+  .principe .t{grid-row:auto}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .t{font-size:clamp(26px,8vw,44px)}
+  .t.sm{font-size:clamp(24px,7vw,36px)}
+  .cnt{display:none}
+  .top{padding:12px 16px;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}
+  .brand em{display:none}
+  .mega .ln:nth-child(2){padding-left:0}
+  .by{text-align:left}
+  .statement{height:170vh}
+  .fc,.duo,.sg,.pg,.lis-g,.pp,.pj{grid-template-columns:1fr}
+  .portrait{max-width:420px}
+  .acc{flex-direction:column;height:auto}
+  .acc-i{flex:none;height:88px;transition:height .8s var(--ease)}
+  .acc-i.act{height:min(70vh,460px)}
+  .acc-v{writing-mode:horizontal-tb;transform:none;left:18px;bottom:auto;top:50%;margin-top:-.5em}
+  .hs{height:auto!important}
+  .hs .pin{position:relative;height:auto;flex-direction:column;align-items:stretch;padding:80px 0 60px}
+  .hs-side{width:auto;flex-direction:row;justify-content:space-between;align-items:flex-end;padding:0 18px 22px}
+  .vt{writing-mode:horizontal-tb;transform:none;font-size:clamp(30px,9vw,44px)}
+  .tw{overflow:visible;-webkit-mask-image:none;mask-image:none;display:block}
+  .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 10px;align-items:flex-start;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .hc{width:78vw;scroll-snap-align:center}
+  .hc:nth-child(even){margin-top:0}
+  .hs-end{display:none}
+  .dgrid{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .dv p{font-size:14.5px}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .lgrid,.sgrid{grid-template-columns:1fr}
+  .sl:nth-child(even){margin-top:0}
+  .pji{height:auto;overflow-x:auto;scroll-snap-type:x mandatory}
+  .pji img{flex:none;width:70%;height:auto;aspect-ratio:3/2;scroll-snap-align:start;filter:none}
+  .filters{margin-top:0}
+  .fr{text-align:left;margin-left:0}
+}
+@media (max-width:420px){.dgrid,.mgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .rv-img>*,.js .rv-img.paper,.js .ttl .ln>span,.js .mega .ln>span,.js .hero-foot>*{opacity:1;transform:none;clip-path:none}
+  .big .w{opacity:1}.curtain{transform:scaleX(.035)}.js .diag img{clip-path:none}}
+
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="grain"></span></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil"><b>La Lisière</b><em class="s">par Elisa</em></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Sommaire</span><i></i></button>
+  <span class="prog" aria-hidden="true"><i></i></span>
+</header>
+<nav class="menu" id="menu" aria-label="Sommaire" hidden>
+  <ol>
+    <li><a href="#limite"><span class="s">La limite libérée</span></a></li>
+    <li><a href="#cliente"><span class="s">Fiche cliente</span></a></li>
+    <li><a href="#enjeu"><span class="s">Double enjeu</span></a></li>
+    <li><a href="#usages"><span class="s">Usages &amp; mots architecturaux</span></a></li>
+    <li><a href="#pro"><span class="s">Espace professionnel</span></a></li>
+    <li><a href="#perso"><span class="s">Espace personnel</span></a></li>
+    <li><a href="#dispositifs"><span class="s">Carte visuelle et sonore</span></a></li>
+    <li><a href="#matieres"><span class="s">Carte des matières</span></a></li>
+    <li><a href="#lumiere"><span class="s">Recherche de lumière</span></a></li>
+    <li><a href="#salons"><span class="s">Références</span></a></li>
+    <li><a href="#pistes"><span class="s">Trois pistes</span></a></li>
+    <li><a href="#lisiere"><span class="s">La Lisière</span></a></li>
+    <li><a href="#plan"><span class="s">Schéma &amp; plan</span></a></li>
+    <li><a href="#perspectives"><span class="s">Perspectives et coupes</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<!-- ============ ACCUEIL : le rideau s'ouvre ============ -->
+<section class="hero" id="accueil" data-bg="#f0ede6" data-ink="#582308" data-c1="#dcb8a4" data-c2="#efe2d0" data-c3="#cf9f86">
+  <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker">Loft privé &amp; studio de tatouage</p>
+    <h1 class="mega" aria-label="La Lisière"><span class="ln"><span>La</span></span><span class="ln"><span>Lisière</span></span></h1>
+    <div class="hero-foot">
+      <p class="lede s">Une frontière douce qui distingue les espaces sans les isoler, et transforme la séparation en zone de transition.</p>
+      <p class="by">Un projet d'<em class="s">Elisa</em><br><span>La limite libérée — 02</span></p>
+    </div>
+  </div>
+  <a class="cue" href="#limite" aria-label="Commencer la visite"><i></i></a>
+</section>
+
+<!-- ============ LA LIMITE LIBÉRÉE ============ -->
+<section class="statement" id="limite" data-bg="#f0ede6" data-ink="#582308" data-c1="#e4c7b5" data-c2="#f3ebe0" data-c3="#d8b19c">
+  <div class="pin wrap">
+    <p class="tag s">La limite libérée — 02</p>
+    <p class="big s"><span class="w">Repenser</span> <span class="w">la</span> <span class="w">limite</span> <span class="w">comme</span> <span class="w">un</span> <span class="w">élément</span> <span class="w">architectural</span> <span class="w">modulable</span> <span class="w">et</span> <span class="w">perceptible,</span> <span class="w">permettant</span> <span class="w">de</span> <span class="w">distinguer</span> <span class="w">les</span> <span class="w">espaces</span> <span class="w">et</span> <span class="w">leurs</span> <span class="w">usages</span> <span class="w">sans</span> <span class="w">recourir</span> <span class="w">au</span> <span class="w">cloisonnement</span> <span class="w">fixe.</span></p>
+    <p class="sub rv">La séparation ne repose plus sur la fermeture, mais sur une composition de <em class="s">seuils</em>, de <em class="s">matières</em>, de <em class="s">niveaux</em> et de <em class="s">transparences</em>.</p>
+  </div>
+</section>
+
+<!-- ============ FICHE CLIENTE ============ -->
+<section class="cliente" id="cliente" data-bg="#171312" data-ink="#efe8df" data-c1="#3d322d" data-c2="#2a211e" data-c3="#5b4a41">
+  <div class="wrap fc">
+    <figure class="portrait rv-img" data-par="8"><img src="img/cliente.webp" alt="Tatoueuse au travail, photographie en noir et blanc" width="665" height="1083" loading="lazy" decoding="async" data-zoom></figure>
+    <div class="fct">
+      <h2 class="t ttl"><span class="ln"><span>Fiche</span></span><span class="ln"><span>cliente</span></span></h2>
+      <p class="who s rv">Roxanne — 34 ans — tatoueuse — célibataire</p>
+      <p class="rv" style="--d:.1s">Tatoueuse renommée, studio de tatouage de luxe mais indépendant. Ses clients viennent souvent de très loin. Elle fait de grosses pièces, donc pas énormément de va-et-vient dans une journée de travail.</p>
+      <p class="rv" style="--d:.2s">Créative d'origine, elle travaille beaucoup seule et crée en permanence. Elle aime lire et se renseigner constamment sur le tatouage ou autre. Très solitaire, elle ne reçoit que très rarement du monde.</p>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Mots-clés : Modulable, Intimité, Transparence, Circulation, Ressourcement, Créativité, Niveaux, Curiosité, Visuel dégagé, Courbe délimitante, Estrade, Chemin, Passion">
+    <div class="mq" aria-hidden="true"><div><span class="">Modulable</span><i>·</i><span class="o">Intimité</span><i>·</i><span class="">Transparence</span><i>·</i><span class="o">Circulation</span><i>·</i><span class="">Ressourcement</span><i>·</i><span class="o">Créativité</span><i>·</i><span class="">Niveaux</span><i>·</i><span class="o">Curiosité</span><i>·</i><span class="">Visuel dégagé</span><i>·</i><span class="o">Courbe délimitante</span><i>·</i><span class="">Estrade</span><i>·</i><span class="o">Chemin</span><i>·</i><span class="">Passion</span><i>·</i></div><div><span class="">Modulable</span><i>·</i><span class="o">Intimité</span><i>·</i><span class="">Transparence</span><i>·</i><span class="o">Circulation</span><i>·</i><span class="">Ressourcement</span><i>·</i><span class="o">Créativité</span><i>·</i><span class="">Niveaux</span><i>·</i><span class="o">Curiosité</span><i>·</i><span class="">Visuel dégagé</span><i>·</i><span class="o">Courbe délimitante</span><i>·</i><span class="">Estrade</span><i>·</i><span class="o">Chemin</span><i>·</i><span class="">Passion</span><i>·</i></div></div>
+  </div>
+</section>
+
+<!-- ============ DOUBLE ENJEU ============ -->
+<section class="enjeu" id="enjeu" data-bg="#f0ede6" data-ink="#582308" data-c1="#e2c2b2" data-c2="#efe5d8" data-c3="#cfa48d">
+  <div class="wrap">
+    <h2 class="t ttl"><span class="ln"><span>Double enjeu</span></span></h2>
+    <div class="duo">
+      <article class="pane rv"><span class="pn s">01</span><h3>Accueillir dans un espace mi-privé, mi-pro</h3>
+        <p>Ses clients se sentent à leur place sans entrer dans son intimité. Accès aux toilettes sans passer par tout son appartement et sans se sentir dans un appartement privé, mais bien dans un loft mi-privé, mi-pro.</p></article>
+      <article class="pane rv" style="--d:.12s"><span class="pn s">02</span><h3>Se ressourcer sans se couper de sa passion et de son métier</h3>
+        <p>Créer un espace qui prolonge sa création sans la fixer dans le studio, car son métier, et plus généralement sa créativité, fait partie intégrante de sa personne.</p></article>
+    </div>
+    <div class="principe">
+      <h2 class="t ttl sm"><span class="ln"><span>Principe central</span></span></h2>
+      <p class="pl s rv">Le projet vise à offrir une expérience client complète, à la hauteur de l'investissement personnel et financier que représente un tatouage de grande ampleur.</p>
+      <div class="pcols">
+        <p class="rv">L'enjeu est de préserver une sensation de liberté et d'ouverture, sans enfermer le client dans un espace strictement délimité. Les perspectives dégagées et les limites non cloisonnées favorisent une circulation visuelle entre le studio de tatouage, l'espace créatif de Roxanne et la cuisine dédiée à la clientèle.</p>
+        <p class="rv" style="--d:.1s">Les longues séances, parfois éprouvantes physiquement et mentalement, nécessitent une attention particulière portée à l'ambiance et au confort. L'environnement devient ainsi un véritable accompagnement de l'expérience du client.</p>
+        <p class="rv" style="--d:.2s">À l'inverse, les espaces les plus personnels — chambre, salle de bain, salon et salle à manger — restent préservés des regards, afin de maintenir une distinction entre vie professionnelle et intimité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USAGES & MOTS ARCHITECTURAUX ============ -->
+<section class="usages" id="usages" data-bg="#efe9e1" data-ink="#3a1d12" data-c1="#e7b36a" data-c2="#d9cfb8" data-c3="#c4d1cf">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Usages &amp;</span></span><span class="ln"><span>mots architecturaux</span></span></h2>
+      <p class="hint s rv">Six leviers pour délimiter sans cloisonner. Chaque mot a sa couleur.</p></div>
+    <ul class="acc rv"><li class="acc-i act" data-c1="#cd770f" data-c2="#fca82b" tabindex="0"><img src="img/usage-lumiere.webp" alt="Lumière" width="592" height="544" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Lumière</span><div class="acc-t"><h3>Lumière</h3><p>Façonner et/ou diriger la lumière en jouant avec tous les éléments architecturaux présents dans chaque pièce, pour créer une ou plusieurs ambiances modulables.</p></div></li><li class="acc-i" data-c1="#746c3a" data-c2="#504619" tabindex="0"><img src="img/usage-couleurs.webp" alt="Couleurs" width="577" height="606" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Couleurs</span><div class="acc-t"><h3>Couleurs</h3><p>Chaque espace sera tout d&#x27;abord délimité par des couleurs. Pièces monochromes, une couleur principale par pièce en guise de délimitation d&#x27;espace.</p></div></li><li class="acc-i" data-c1="#3f6971" data-c2="#799ca5" tabindex="0"><img src="img/usage-formes.webp" alt="Formes" width="585" height="657" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Formes</span><div class="acc-t"><h3>Formes</h3><p>Pas que des cloisons droites. Cloisons, meubles et tous éléments formant une circulation presque déjà établie parfois : création d&#x27;un espace logique qui délimite un espace et/ou le cache au besoin.</p></div></li><li class="acc-i" data-c1="#8f583e" data-c2="#5a2e1b" tabindex="0"><img src="img/usage-niveaux.webp" alt="Niveaux" width="629" height="1027" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Niveaux</span><div class="acc-t"><h3>Niveaux</h3><p>Jeu avec les étages et les marches pour délimiter. Réelle intention et un vrai univers. Marche pour l&#x27;arrivée d&#x27;eau.</p></div></li><li class="acc-i" data-c1="#a24a19" data-c2="#c58a5a" tabindex="0"><img src="img/usage-hauteur.webp" alt="Hauteur sous plafond" width="539" height="565" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Hauteur sous plafond</span><div class="acc-t"><h3>Hauteur sous plafond</h3><p>Varier pour délimiter et changer l&#x27;ambiance. Une hauteur sous plafond plus basse favorise la concentration.</p></div></li><li class="acc-i" data-c1="#7c8064" data-c2="#919879" tabindex="0"><img src="img/usage-materiaux.webp" alt="Matériaux" width="578" height="643" loading="lazy" decoding="async" data-zoom data-nozoom><span class="acc-v">Matériaux</span><div class="acc-t"><h3>Matériaux</h3><p>Rideaux insonorisants, isolation phonique pour le côté intime, rideaux en velours, miroir, jeux de textures, bois de chêne…</p></div></li></ul>
+  </div>
+</section>
+
+<!-- ============ ESPACE PROFESSIONNEL ============ -->
+<section class="hs" id="pro" data-bg="#1d1213" data-ink="#f2e8e0" data-c1="#7a1f22" data-c2="#123275" data-c3="#3a1a17">
+  <div class="pin">
+    <div class="hs-side"><h2 class="vt">Espace<br>professionnel</h2><p class="cnt s"><b>01</b> / 05</p></div>
+    <div class="tw"><div class="track"><figure class="hc" data-c="#6e0f12"><div class="ph"><img src="img/pro-entree.webp" alt="Entrée" width="588" height="750" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">01</span><b>Entrée</b><span>Un espace de transition qui marque l&#x27;arrivée dans le lieu. Une première marche accompagne le passage vers l&#x27;espace intérieur et matérialise une délimitation douce, sans créer de séparation frontale.</span></figcaption></figure><figure class="hc" data-c="#8b2b2b"><div class="ph"><img src="img/pro-studio.webp" alt="Studio de tatouage" width="570" height="754" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">02</span><b>Studio de tatouage</b><span>En contrebas. Un plafond abaissé, un grand luminaire. Séparation en smart glass à opacité variable (Tomei Toilet, Shigeru Ban).</span></figcaption></figure><figure class="hc" data-c="#8a6a52"><div class="ph"><img src="img/pro-cuisine.webp" alt="Cuisine clientèle" width="575" height="524" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">03</span><b>Cuisine clientèle</b><span>Une micro-cuisine indépendante et fonctionnelle permet aux clients de faire une pause sans pénétrer dans les espaces personnels. Elle constitue également un point de transition entre les deux univers.</span></figcaption></figure><figure class="hc" data-c="#b8604e"><div class="ph"><img src="img/pro-sanitaires.webp" alt="Sanitaires et sas d&#x27;intimité" width="585" height="731" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">04</span><b>Sanitaires et sas d&#x27;intimité</b><span>Un accès indépendant aux toilettes, organisé à travers un petit sas, garantit l&#x27;autonomie des clients tout en préservant la confidentialité de l&#x27;appartement.</span></figcaption></figure><figure class="hc" data-c="#16498c"><div class="ph"><img src="img/pro-creatif.webp" alt="Espace créatif" width="596" height="645" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">05</span><b>Espace créatif</b><span>En contrebas, cocon ouvert sur l&#x27;appartement. Il accueille lecture, dessin, recherche et réflexion à travers un mobilier confortable, une bibliothèque intégrée et un espace de travail informel.</span></figcaption></figure><div class="hs-end s">Du public vers le privé&nbsp;→</div></div></div>
+  </div>
+</section>
+
+<!-- ============ ESPACE PERSONNEL ============ -->
+<section class="hs perso" id="perso" data-bg="#efe2d2" data-ink="#3b1d12" data-c1="#e0a46e" data-c2="#c2603a" data-c3="#f3d9b8">
+  <div class="pin">
+    <div class="hs-side"><h2 class="vt">Espace<br>personnel</h2><p class="cnt s"><b>01</b> / 05</p></div>
+    <div class="tw"><div class="track"><figure class="hc" data-c="#b78e66"><div class="ph"><img src="img/perso-cuisine.webp" alt="Cuisine privée" width="702" height="917" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">01</span><b>Cuisine privée</b><span>Un espace domestique indépendant, préservé de l&#x27;activité professionnelle grâce à un mobilier séparateur et à une circulation contrôlée.</span></figcaption></figure><figure class="hc" data-c="#c0611c"><div class="ph"><img src="img/perso-salon.webp" alt="Salon" width="542" height="651" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">02</span><b>Salon</b><span>Un espace de détente et de ressourcement, destiné à la déconnexion et aux moments de calme, tout en restant intégré à la continuité de l&#x27;appartement.</span></figcaption></figure><figure class="hc" data-c="#9e5c37"><div class="ph"><img src="img/perso-sam.webp" alt="Salle à manger" width="587" height="671" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">03</span><b>Salle à manger</b><span>Un espace domestique dédié aux repas et aux moments de convivialité, dans une ambiance plus personnelle et chaleureuse.</span></figcaption></figure><figure class="hc" data-c="#6b2a2d"><div class="ph"><img src="img/perso-chambre.webp" alt="Chambre" width="585" height="784" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">04</span><b>Chambre</b><span>Un espace de repos protégé de l&#x27;activité professionnelle, pensé comme un refuge personnel. Sa séparation par un rideau conserve une ouverture modulable avec la salle de bain.</span></figcaption></figure><figure class="hc" data-c="#708ba4"><div class="ph"><img src="img/perso-sdb.webp" alt="Salle de bain" width="610" height="788" loading="lazy" decoding="async" data-zoom></div><figcaption><span class="hn s">05</span><b>Salle de bain</b><span>Une salle de bain ouverte sur la chambre, séparée par un rideau pour préserver une intimité modulable. Cette configuration prolonge l&#x27;esprit du loft et privilégie la continuité des espaces.</span></figcaption></figure><div class="hs-end s">Préservé des regards.</div></div></div>
+  </div>
+</section>
+
+<!-- ============ CARTE VISUELLE ET SONORE ============ -->
+<section class="disp" id="dispositifs" data-bg="#ebe5dd" data-ink="#3a1c14" data-c1="#cdb2a4" data-c2="#efe6dc" data-c3="#b48a77">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Carte visuelle</span></span><span class="ln"><span>et sonore</span></span></h2>
+      <p class="hint s rv"><span class="hv">Survole une image pour fermer la séparation.</span><span class="tc">Touche une image pour fermer la séparation.</span></p></div>
+    <div class="dgrid"><article class="dv rv" style="--d:0.00s"><button type="button" class="demo" aria-pressed="false" aria-label="Smart glass : ouvrir ou fermer"><img src="img/disp-smartglass.webp" alt="Smart glass" width="407" height="538" loading="lazy" decoding="async" data-zoom data-nozoom><div class="fx frost"><span>opaque</span></div></button><h3>Smart glass</h3><p class="sub s">Opacité variable</p><p>Permet de moduler la transparence selon les besoins. Offre une continuité visuelle lorsque les espaces sont ouverts, tout en pouvant préserver l&#x27;intimité.</p></article><article class="dv rv" style="--d:0.12s"><button type="button" class="demo" aria-pressed="false" aria-label="Rideaux acoustiques : ouvrir ou fermer"><img src="img/disp-rideaux.webp" alt="Rideaux acoustiques" width="441" height="544" loading="lazy" decoding="async" data-zoom data-nozoom><div class="fx drape"><i></i><i></i></div></button><h3>Rideaux acoustiques</h3><p class="sub s">Textile épais</p><p>Éléments de séparation souples et modulables. Leur épaisseur et leur composition textile filtrent les vues tout en améliorant le confort acoustique des espaces.</p></article><article class="dv rv" style="--d:0.24s"><button type="button" class="demo" aria-pressed="false" aria-label="Porte escamotable : ouvrir ou fermer"><img src="img/disp-porte.webp" alt="Porte escamotable" width="460" height="591" loading="lazy" decoding="async" data-zoom data-nozoom><div class="fx door"><i></i></div></button><h3>Porte escamotable</h3><p class="sub s">Intégrée</p><p>Intégrée dans une paroi ou dans un meuble, la porte disparaît dans la composition architecturale. Elle préserve la continuité visuelle et dissimule les accès aux espaces privés.</p></article><article class="dv rv" style="--d:0.36s"><button type="button" class="demo" aria-pressed="false" aria-label="Séparation articulée : ouvrir ou fermer"><img src="img/disp-separation.webp" alt="Séparation articulée" width="412" height="595" loading="lazy" decoding="async" data-zoom data-nozoom><div class="fx slats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button><h3>Séparation articulée</h3><p class="sub s">Nolastar Aluminium — Pablo Octavio × Nolastar</p><p>Elle filtre les vues et transforme la perception de l&#x27;espace selon sa position et la lumière.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ CARTE DES MATIÈRES ============ -->
+<section class="mat" id="matieres" data-bg="#1c130d" data-ink="#f0e4d4" data-c1="#784725" data-c2="#3b2516" data-c3="#5e3b1e">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Carte</span></span><span class="ln"><span>des matières</span></span></h2>
+      <p class="hint s rv">Bois foncés, velours, pierres, métaux et une matière ambrée presque géologique.</p></div>
+    <div class="mgrid"><article class="smp rv" style="--d:0.0s" data-c1="#784725" tabindex="0"><div class="chip"><img src="img/mat-bois.webp" alt="Bois foncé" width="388" height="536" loading="lazy" decoding="async" data-zoom></div><h3>Bois foncé</h3><p>Apportent chaleur, densité et caractère.</p><p class="spec s">Loupe de noyer, ébène de macassar, wengé, chêne teinté, noyer américain</p></article><article class="smp rv" style="--d:0.1s" data-c1="#978628" tabindex="0"><div class="chip"><img src="img/mat-textiles.webp" alt="Textiles, matières souples" width="440" height="578" loading="lazy" decoding="async" data-zoom></div><h3>Textiles, matières souples</h3><p>Participent au confort sensoriel, apportent profondeur et douceur.</p><p class="spec s">Velours mohair, velours de coton, feutre de laine, bouclé de laine, textiles acoustiques</p></article><article class="smp rv" style="--d:0.2s" data-c1="#6b4a2f" tabindex="0"><div class="chip"><img src="img/mat-pierres.webp" alt="Pierres, matières minérales" width="362" height="650" loading="lazy" decoding="async" data-zoom></div><h3>Pierres, matières minérales</h3><p>Dimension naturelle et sculpturale, en contraste avec les matières plus douces et les éléments métalliques.</p><p class="spec s">Marbre Emperador, marbre Rosso Lepanto, basalte, onyx</p></article><article class="smp rv" style="--d:0.3s" data-c1="#9f9282" tabindex="0"><div class="chip"><img src="img/mat-metaux.webp" alt="Métaux" width="477" height="539" loading="lazy" decoding="async" data-zoom></div><h3>Métaux</h3><p>Introduisent des jeux de reflets, de lumière et de mouvement.</p><p class="spec s">Aluminium brossé, inox miroir, inox brossé, laiton oxydé, bronze patiné</p></article><article class="smp rv" style="--d:0.4s" data-c1="#e28622" tabindex="0"><div class="chip"><img src="img/mat-experimentales.webp" alt="Matières expérimentales" width="393" height="606" loading="lazy" decoding="async" data-zoom></div><h3>Matières expérimentales</h3><p>Matière ambrée striée, translucide aux strates orangées, dont les variations de couleur et de transparence créent un effet presque géologique.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ RECHERCHE DE LUMIÈRE ============ -->
+<section class="lum" id="lumiere" data-bg="#0e0705" data-ink="#f4e6d4" data-c1="#4a0f0d" data-c2="#3d1d07" data-c3="#6b3412">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Recherche</span></span><span class="ln"><span>de lumière</span></span></h2>
+      <p class="hint s rv"><span class="hv">Promène la lumière sur les images.</span><span class="tc">La lumière suit ta lecture.</span></p></div>
+    <div class="lgrid"><article class="lt rv" style="--d:0.00s" data-c1="#8d1b17"><div class="lph"><img src="img/lum-diffus.webp" alt="Éclairage diffus intégré" width="587" height="682" loading="lazy" decoding="async" data-zoom></div><h3>Éclairage diffus intégré</h3><p>Un éclairage général diffus, intégré au plafond abaissé, assure une lumière homogène sur l&#x27;ensemble de la zone de travail. Le luminaire sculptural devient un élément architectural à part entière.</p></article><article class="lt rv" style="--d:0.12s" data-c1="#a8601a"><div class="lph"><img src="img/lum-marches.webp" alt="Éclairage des marches" width="583" height="670" loading="lazy" decoding="async" data-zoom></div><h3>Éclairage des marches</h3><p>Des lignes lumineuses discrètes, intégrées aux marches ou aux contremarches, soulignent les différences de niveaux et accompagnent naturellement les déplacements.</p></article><article class="lt rv" style="--d:0.24s" data-c1="#af6126"><div class="lph"><img src="img/lum-indirect.webp" alt="Éclairage indirect et rasant" width="543" height="668" loading="lazy" decoding="async" data-zoom></div><h3>Éclairage indirect et rasant</h3><p>Des sources lumineuses dissimulées dans les parois ou au ras du sol révèlent les textures, soulignent les volumes et créent une ambiance plus douce en dehors des zones de travail.</p></article></div>
+  </div>
+</section>
+
+<!-- ============ RÉFÉRENCES : SALONS ============ -->
+<section class="salons" id="salons" data-bg="#ebe9e5" data-ink="#2b2421" data-c1="#cfc9c1" data-c2="#f2efea" data-c3="#b9ab9b">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Références</span></span><span class="ln"><span>salons de tatouage</span></span></h2></div>
+    <div class="sgrid"><article class="sl rv" style="--d:0.00s"><div class="tilt"><div class="sph"><img src="img/salon-blok.webp" alt="BLOK" width="716" height="539" loading="lazy" decoding="async" data-zoom></div></div><div class="stx"><h3>BLOK</h3><p class="where s">XAARCHIVE — Barcelone</p><p>Plan modulaire avec des rideaux translucides autour des postes, pour créer des zones intimes dans un espace ouvert.</p></div></article><article class="sl rv" style="--d:0.12s"><div class="tilt"><div class="sph"><img src="img/salon-haram.webp" alt="Haram Haram" width="822" height="547" loading="lazy" decoding="async" data-zoom></div></div><div class="stx"><h3>Haram Haram</h3><p class="where s">Chimera Design — Miami</p><p>Arches, niches et formes courbes qui guident du public vers le privé, avec des zones de couleur.</p><blockquote class="s">« C&#x27;est ma référence pour la séquence d&#x27;ambiances et la couleur par espace. »</blockquote></div></article><article class="sl rv" style="--d:0.00s"><div class="tilt"><div class="sph"><img src="img/salon-619.webp" alt="6:19 Studio" width="614" height="366" loading="lazy" decoding="async" data-zoom></div></div><div class="stx"><h3>6:19 Studio</h3><p class="where s">Balbek Bureau — Kyiv</p><p>Suppression des portes et grandes ouvertures rondes entre les zones, pour garder la liberté de vue entre le salon, la cuisine et l&#x27;espace créatif.</p></div></article><article class="sl rv" style="--d:0.12s"><div class="tilt"><div class="sph"><img src="img/salon-tribal.webp" alt="Tribal Act" width="966" height="1280" loading="lazy" decoding="async" data-zoom></div></div><div class="stx"><h3>Tribal Act</h3><p class="where s">FREAKS freearchitects — Paris 11e</p><p>Suppression des portes et grandes ouvertures rondes entre les zones, pour garder la liberté de vue entre le salon, la cuisine et l&#x27;espace créatif.</p></div></article></div>
+  </div>
+</section>
+
+<!-- ============ AUTRES RÉFÉRENCES ============ -->
+<section class="refs" id="references" data-bg="#f3f0eb" data-ink="#2b2421" data-c1="#dcd3c8" data-c2="#f5f1ec" data-c3="#c9bcad">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Autres</span></span><span class="ln"><span>références</span></span></h2>
+      <p class="hint s rv">Huit lieux où la limite devient rideau, caisson, shoji ou panneau coulissant.</p></div>
+    <div class="plist"><article class="pj rv" data-c1="#b49a7e" tabindex="0"><div class="pjt"><h3>Shibuya Apartment 402</h3><p class="where s">Hiroyuki Ogawa — Tokyo</p><p>Écrans coulissants en zigzag.</p></div><div class="pji"><img src="img/ref-shibuya-1.webp" alt="Shibuya Apartment 402, vue 1" width="682" height="455" loading="lazy" decoding="async" data-zoom><img src="img/ref-shibuya-2.webp" alt="Shibuya Apartment 402, vue 2" width="682" height="455" loading="lazy" decoding="async" data-zoom><img src="img/ref-shibuya-3.webp" alt="Shibuya Apartment 402, vue 3" width="682" height="455" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#8a8580" tabindex="0"><div class="pjt"><h3>Akasaka</h3><p class="where s">FrontOfficeTokyo — Tokyo</p><p>Murs remplacés par des caissons et des cloisons coulissantes.</p></div><div class="pji"><img src="img/ref-akasaka-1.webp" alt="Akasaka, vue 1" width="656" height="437" loading="lazy" decoding="async" data-zoom><img src="img/ref-akasaka-2.webp" alt="Akasaka, vue 2" width="468" height="488" loading="lazy" decoding="async" data-zoom><img src="img/ref-akasaka-3.webp" alt="Akasaka, vue 3" width="656" height="437" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#c5aa91" tabindex="0"><div class="pjt"><h3>Appartement de 40 m²</h3><p class="where s">TOASt — Tokyo</p><p>Shoji suspendus et plateforme surélevée.</p></div><div class="pji"><img src="img/ref-toast-1.webp" alt="Appartement de 40 m², vue 1" width="660" height="441" loading="lazy" decoding="async" data-zoom><img src="img/ref-toast-2.webp" alt="Appartement de 40 m², vue 2" width="660" height="441" loading="lazy" decoding="async" data-zoom><img src="img/ref-toast-3.webp" alt="Appartement de 40 m², vue 3" width="660" height="441" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#d4a39c" tabindex="0"><div class="pjt"><h3>One Nuance Apartment</h3><p>Rideaux, portes coulissantes, impostes selon la pièce.</p></div><div class="pji"><img src="img/ref-nuance-1.webp" alt="One Nuance Apartment, vue 1" width="636" height="474" loading="lazy" decoding="async" data-zoom><img src="img/ref-nuance-2.webp" alt="One Nuance Apartment, vue 2" width="638" height="473" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#c2b3a1" tabindex="0"><div class="pjt"><h3>No-Wall Apartment</h3><p class="where s">RDTH architekti — Prague</p><p>Meubles, rideaux, blocs de verre, niveaux.</p></div><div class="pji"><img src="img/ref-nowall-1.webp" alt="No-Wall Apartment, vue 1" width="634" height="423" loading="lazy" decoding="async" data-zoom><img src="img/ref-nowall-2.webp" alt="No-Wall Apartment, vue 2" width="636" height="422" loading="lazy" decoding="async" data-zoom><img src="img/ref-nowall-3.webp" alt="No-Wall Apartment, vue 3" width="633" height="422" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#1c2f8c" tabindex="0"><div class="pjt"><h3>EGR Apartment</h3><p class="where s">Ater Architects — Kyiv</p><p>Rideaux bleu cobalt à la place des murs.</p></div><div class="pji"><img src="img/ref-egr-1.webp" alt="EGR Apartment, vue 1" width="494" height="645" loading="lazy" decoding="async" data-zoom><img src="img/ref-egr-2.webp" alt="EGR Apartment, vue 2" width="740" height="465" loading="lazy" decoding="async" data-zoom><img src="img/ref-egr-3.webp" alt="EGR Apartment, vue 3" width="617" height="411" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#b3342a" tabindex="0"><div class="pjt"><h3>Maison Schröder</h3><p class="where s">Gerrit Rietveld — Utrecht, 1924</p><p>L&#x27;étage est un grand espace ouvert que des panneaux coulissants transforment en chambres.</p></div><div class="pji"><img src="img/ref-schroder-1.webp" alt="Maison Schröder, vue 1" width="279" height="346" loading="lazy" decoding="async" data-zoom><img src="img/ref-schroder-2.webp" alt="Maison Schröder, vue 2" width="432" height="339" loading="lazy" decoding="async" data-zoom><img src="img/ref-schroder-3.webp" alt="Maison Schröder, vue 3" width="480" height="359" loading="lazy" decoding="async" data-zoom></div></article><article class="pj rv" data-c1="#b4823e" tabindex="0"><div class="pjt"><h3>La Maison de Verre</h3><p>Maison d&#x27;un médecin pratiquant à domicile, cloisons mobiles.</p></div><div class="pji"><img src="img/ref-verre-1.webp" alt="La Maison de Verre, vue 1" width="512" height="410" loading="lazy" decoding="async" data-zoom><img src="img/ref-verre-2.webp" alt="La Maison de Verre, vue 2" width="601" height="409" loading="lazy" decoding="async" data-zoom><img src="img/ref-verre-3.webp" alt="La Maison de Verre, vue 3" width="560" height="413" loading="lazy" decoding="async" data-zoom></div></article></div>
+  </div>
+</section>
+
+<!-- ============ TROIS PISTES ============ -->
+<section class="pistes" id="pistes" data-bg="#f6f3ee" data-ink="#2b2421" data-c1="#ecd2b4" data-c2="#f8f4ee" data-c3="#e9c3a3">
+  <div class="wrap">
+    <div class="sh"><h2 class="t ttl"><span class="ln"><span>Trois pistes</span></span><span class="ln"><span>de séparation</span></span></h2>
+      <div class="ptabs" role="tablist" aria-label="Pistes"><button type="button" role="tab" class="pt on" aria-selected="true" aria-controls="piste-01" id="tab-01"><span class="s">01</span></button><button type="button" role="tab" class="pt" aria-selected="false" aria-controls="piste-02" id="tab-02"><span class="s">02</span></button><button type="button" role="tab" class="pt" aria-selected="false" aria-controls="piste-03" id="tab-03"><span class="s">03</span></button></div></div>
+    <div class="ppanels"><div class="pp on" role="tabpanel" id="piste-01" aria-labelledby="tab-01"><div class="ppt"><p class="pn s">01</p><h3>Séparation par différences de niveaux</h3><p class="refs-h">Références</p><ul><li><b>Amami House</b> <span>(Sakai Architects)</span></li><li><b>Level Apartment</b> <span>(OFIS Arhitekti)</span> — sols décalés qui remplacent les murs, avec du rangement dessous.</li><li><b>Tamarit Apartment</b> <span>(RAS Arquitectura)</span> — trois niveaux de hauteur, avec un sol qui remonte sur les cloisons jusqu&#x27;à 60 cm et un plafond continu.</li><li><b>APT ZJY</b> — une ligne de référence à 2,1 m sous un plafond de 2,7 m définit les espaces sans cloisons.</li></ul><div class="seg" role="group" aria-label="Affichage"><button type="button" class="on" data-v="0">Planche</button><button type="button" data-v="1">Plan coloré</button></div></div><div class="ppi" data-v="0"><img src="img/piste-01.webp" alt="Planche 01 : Séparation par différences de niveaux" width="2733" height="1890" loading="lazy" decoding="async" data-zoom><img src="img/piste-01-plan.webp" alt="Plan coloré de la piste 01" width="2156" height="1538" loading="lazy" decoding="async" data-zoom></div></div><div class="pp" role="tabpanel" id="piste-02" aria-labelledby="tab-02" hidden><div class="ppt"><p class="pn s">02</p><h3>Séparation par différences de niveaux</h3><p class="refs-h">Références</p><ul><li><b>Pénétrable de Soto</b> <span>(Serpentine)</span> — un volume délimité par des fils qu&#x27;on traverse.</li><li><b>Naked House</b> <span>(Shigeru Ban)</span> — des volumes habitables et des rideaux qui ouvrent ou ferment les espaces.</li><li><b>Crèche de Junya Ishigami</b> — des formes courbes qui créent d&#x27;autres limites que le mur droit.</li><li><b>Day after House</b> <span>(Takk)</span> — une chambre en boîte fermée, posée sur pilotis dans un appartement ouvert, comme une bulle privée dans un espace partagé.</li></ul><div class="seg" role="group" aria-label="Affichage"><button type="button" class="on" data-v="0">Planche</button><button type="button" data-v="1">Plan coloré</button></div></div><div class="ppi" data-v="0"><img src="img/piste-02.webp" alt="Planche 02 : Séparation par différences de niveaux" width="2773" height="1913" loading="lazy" decoding="async" data-zoom><img src="img/piste-02-plan.webp" alt="Plan coloré de la piste 02" width="2076" height="1493" loading="lazy" decoding="async" data-zoom></div></div><div class="pp" role="tabpanel" id="piste-03" aria-labelledby="tab-03" hidden><div class="ppt"><p class="pn s">03</p><h3>Séparation par meuble multifonctionnel</h3><p class="refs-h">Références</p><ul><li><b>Matali Crasset</b> — crée l&#x27;espace par le meuble et l&#x27;objet.</li><li><b>Wardrobe House</b> <span>(Sepka Architekti)</span> — une maison organisée autour d&#x27;un meuble-armoire.</li><li><b>Afloat Islands</b> — un volume longitudinal qui divise les chambres privées de l&#x27;espace public.</li><li><b>Level Apartment</b> <span>(OFIS)</span> — des meubles insérés comme séparateurs de pièces.</li></ul><div class="seg" role="group" aria-label="Affichage"><button type="button" class="on" data-v="0">Planche</button><button type="button" data-v="1">Plan coloré</button></div></div><div class="ppi" data-v="0"><img src="img/piste-03.webp" alt="Planche 03 : Séparation par meuble multifonctionnel" width="2963" height="1858" loading="lazy" decoding="async" data-zoom><img src="img/piste-03-plan.webp" alt="Plan coloré de la piste 03" width="2063" height="1493" loading="lazy" decoding="async" data-zoom></div></div></div>
+  </div>
+</section>
+
+<!-- ============ LA LISIÈRE ============ -->
+<section class="lis" id="lisiere" data-bg="#4d4c5c" data-ink="#f1ebe2" data-c1="#66657b" data-c2="#3a3947" data-c3="#7d6f78">
+  <div class="wrap">
+    <h2 class="lis-t ttl"><span class="ln"><span>La Lisière</span></span></h2>
+    <p class="lis-d s rv">Une frontière douce qui distingue les espaces sans les isoler, et transforme la séparation en zone de transition.</p>
+    <div class="lis-g">
+      <figure class="diag"><img src="img/lisiere-diagramme.webp" alt="Diagramme abstrait de La Lisière : volumes pleins et vides du loft" width="1200" height="992" loading="lazy" decoding="async" data-zoom></figure>
+      <div class="lis-x">
+        <p class="rv">La séparation s'exprime à travers différents dispositifs architecturaux qui structurent les volumes et modulent les perceptions : changements de niveaux, rideaux, mobilier séparateur, portes dissimulées et jeux de transparence et d'opacité.</p>
+        <p class="rv">Les perspectives sont volontairement préservées entre le studio de tatouage, l'espace créatif de Roxanne et les espaces dédiés à la clientèle. À l'inverse, les espaces les plus intimes sont mis à distance et protégés des regards grâce à des limites plus discrètes.</p>
+        <p class="rv">La lumière, les matières et les variations de hauteur accompagnent également cette organisation, en donnant à chaque espace sa propre identité sans rompre la continuité du lieu.</p>
+        <p class="rv last s">L'architecture devient ainsi un équilibre entre ouverture et intimité, continuité et séparation, pour créer un lieu à la fois professionnel, accueillant et profondément personnel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHÉMA & PLAN ============ -->
+<section class="plan" id="plan" data-bg="#f0ede6" data-ink="#582308" data-c1="#efc39c" data-c2="#efe2d6" data-c3="#d79a87">
+  <div class="wrap">
+    <div class="schema">
+      <h2 class="t ttl sm"><span class="ln"><span>Schéma d'intention</span></span></h2>
+      <div class="sg">
+        <figure class="paper rv-img"><img src="img/schema-intention.webp" alt="Schéma d&#x27;intention : niveaux, luminaire, rideaux et marches sur le plan" width="1623" height="1325" loading="lazy" decoding="async" data-zoom></figure>
+        <ul class="key rv">
+          <li><i style="background:#ebb88e"></i>+ 0,20 m</li>
+          <li><i style="background:#e4cfc3"></i>+ 0,10 m</li>
+          <li><i style="background:#a5544b"></i>Luminaire / + 0,40 m, abaissement du plafond</li>
+          <li><i class="k-black"></i>Meubles cuisine</li>
+          <li><i class="k-dots"></i>Miroir</li>
+          <li><i class="k-dash"></i>Marches</li>
+          <li><i class="k-wave"></i>Rideaux</li>
+        </ul>
+      </div>
+    </div>
+    <div class="plg">
+      <h2 class="t ttl sm"><span class="ln"><span>Plan et légende</span></span></h2>
+      <div class="filters" role="group" aria-label="Filtrer le plan">
+        <button type="button" class="on" data-f="all">Tout le loft</button>
+        <button type="button" data-f="pro">Espace professionnel</button>
+        <button type="button" data-f="perso">Espace personnel</button>
+      </div>
+      <div class="pg">
+        <figure class="paper planfig rv-img" data-f="all"><img src="img/plan.webp" alt="Plan du loft avec les cotes de niveaux" width="1830" height="1575" loading="lazy" decoding="async" data-zoom data-nozoom><button type="button" class="mk" data-n="1" data-g="pro" style="left:60.56%;top:77.19%" aria-label="1. Entrée">1</button><button type="button" class="mk" data-n="2" data-g="pro" style="left:52.69%;top:67.07%" aria-label="2. Placard clientèle">2</button><button type="button" class="mk" data-n="3" data-g="pro" style="left:82.54%;top:74.68%" aria-label="3. Studio de tatouage">3</button><button type="button" class="mk" data-n="4" data-g="pro" style="left:76.83%;top:51.67%" aria-label="4. Espace créatif personnel">4</button><button type="button" class="mk" data-n="5" data-g="pro" style="left:73.99%;top:21.14%" aria-label="5. Cuisine / espace repos clientèle">5</button><button type="button" class="mk" data-n="6" data-g="pro" style="left:73.99%;top:9.84%" aria-label="6. WC">6</button><button type="button" class="mk" data-n="7" data-g="perso" style="left:50.72%;top:29.12%" aria-label="7. Cuisine perso">7</button><button type="button" class="mk" data-n="8" data-g="pro" style="left:57.87%;top:9.84%" aria-label="8. Sas">8</button><button type="button" class="mk" data-n="9" data-g="perso" style="left:19.93%;top:21.14%" aria-label="9. Chambre">9</button><button type="button" class="mk" data-n="10" data-g="perso" style="left:36.31%;top:12.35%" aria-label="10. Salle de bain">10</button><button type="button" class="mk" data-n="11" data-g="perso" style="left:20.67%;top:54.13%" aria-label="11. Salon">11</button><button type="button" class="mk" data-n="12" data-g="perso" style="left:46.8%;top:54.13%" aria-label="12. Salle à manger">12</button></figure>
+        <ol class="legend"><li data-n="1" data-g="pro" tabindex="0"><span class="num">1</span>Entrée</li><li data-n="2" data-g="pro" tabindex="0"><span class="num">2</span>Placard clientèle</li><li data-n="3" data-g="pro" tabindex="0"><span class="num">3</span>Studio de tatouage</li><li data-n="4" data-g="pro" tabindex="0"><span class="num">4</span>Espace créatif personnel</li><li data-n="5" data-g="pro" tabindex="0"><span class="num">5</span>Cuisine / espace repos clientèle</li><li data-n="6" data-g="pro" tabindex="0"><span class="num">6</span>WC</li><li data-n="7" data-g="perso" tabindex="0"><span class="num">7</span>Cuisine perso</li><li data-n="8" data-g="pro" tabindex="0"><span class="num">8</span>Sas</li><li data-n="9" data-g="perso" tabindex="0"><span class="num">9</span>Chambre</li><li data-n="10" data-g="perso" tabindex="0"><span class="num">10</span>Salle de bain</li><li data-n="11" data-g="perso" tabindex="0"><span class="num">11</span>Salon</li><li data-n="12" data-g="perso" tabindex="0"><span class="num">12</span>Salle à manger</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERSPECTIVES ET COUPES ============ -->
+<section class="persp" id="perspectives" data-bg="#e8dfd0" data-ink="#3b2a1e" data-c1="#cdb89b" data-c2="#efe7da" data-c3="#b39a7e">
+  <div class="wrap">
+    <h2 class="t ttl"><span class="ln"><span>Perspectives</span></span><span class="ln"><span>et coupes</span></span></h2>
+    <div class="pgrid">
+      <figure class="sheet rv" style="--r:-1.6deg"><img src="img/persp-1.webp" alt="Perspective : plafond abaissé et luminaire du studio" width="821" height="664" loading="lazy" decoding="async" data-zoom></figure>
+      <figure class="sheet rv" style="--r:1.2deg;--d:.1s"><img src="img/persp-2.webp" alt="Perspective : rideau et marches" width="567" height="509" loading="lazy" decoding="async" data-zoom></figure>
+      <figure class="sheet wide rv" style="--r:.8deg"><img src="img/coupe-1.webp" alt="Coupe A" width="886" height="374" loading="lazy" decoding="async" data-zoom></figure>
+      <figure class="sheet wide rv" style="--r:-1deg;--d:.1s"><img src="img/coupe-2.webp" alt="Coupe B : chambre et salle de bain" width="836" height="415" loading="lazy" decoding="async" data-zoom></figure>
+    </div>
+  </div>
+  <figure class="finale" id="finale">
+    <img src="img/rendu.webp" alt="Rendu : chambre et salle de bain séparées par un rideau, sur une estrade en bois" width="1310" height="564" loading="lazy" decoding="async" data-zoom>
+    <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+  </figure>
+</section>
+</main>
+
+<footer class="foot" data-bg="#783d3a" data-ink="#f0ede6" data-c1="#8e4a45" data-c2="#5f2c29" data-c3="#a3615a">
+  <div class="wrap">
+    <p class="fl">La Lisière</p>
+    <div class="fr">
+      <p class="s">Un projet d'Elisa — loft privé et studio de tatouage.</p>
+      <p>La limite libérée — 02</p>
+      <a href="#accueil">Remonter au début ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><img alt=""><p>Clique ou appuie sur Échap pour fermer</p></div>
+<script>
+{
+const d=document,root=d.documentElement;
+root.classList.add('js');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const wide=matchMedia('(min-width:761px)');
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---------- ouverture : le rideau ---------- */
+const hero=d.querySelector('.hero');
+function start(){root.classList.add('ready');hero.classList.add('open')}
+(d.fonts&&d.fonts.ready?Promise.race([d.fonts.ready,new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>setTimeout(start,calm.matches?0:150)));
+
+/* ---------- couleurs d'ambiance par section ---------- */
+const themed=[...d.querySelectorAll('[data-bg]')];
+let current=null,tinted=false;
+function apply(t){for(const k of ['bg','ink','c1','c2','c3'])if(t[k])root.style.setProperty('--'+k,t[k]);
+  const m=d.querySelector('meta[name=theme-color]');if(m&&t.bg)m.content=t.bg}
+function sectionTheme(s){return {bg:s.dataset.bg,ink:s.dataset.ink,c1:s.dataset.c1,c2:s.dataset.c2,c3:s.dataset.c3}}
+function tint(c1,c2){tinted=true;root.style.setProperty('--c1',c1);if(c2)root.style.setProperty('--c2',c2)}
+function untint(){if(!tinted||!current)return;tinted=false;apply(sectionTheme(current))}
+const themeObs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.target!==current){current=e.target;tinted=false;apply(sectionTheme(current))}}},{rootMargin:'-49% 0px -49% 0px'});
+themed.forEach(s=>themeObs.observe(s));
+
+/* ---------- apparitions ---------- */
+const rvObs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}},{rootMargin:'0px 0px -12% 0px',threshold:.01});
+d.querySelectorAll('.rv,.rv-img,.ttl,.diag').forEach(el=>rvObs.observe(el));
+
+/* ---------- sommaire ---------- */
+const mb=d.querySelector('.menu-btn'),menu=d.getElementById('menu');
+menu.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--k',i));
+function setMenu(open){mb.setAttribute('aria-expanded',open);menu.hidden=!open;root.style.overflow=open?'hidden':''}
+mb.addEventListener('click',()=>setMenu(menu.hidden));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+
+/* ---------- défilements horizontaux ---------- */
+const hss=[...d.querySelectorAll('.hs')].map(s=>({s,tr:s.querySelector('.track'),tw:s.querySelector('.tw'),cards:[...s.querySelectorAll('.hc')],cnt:s.querySelector('.cnt b'),dist:0,k:-1}));
+function sizeHs(){for(const h of hss){
+  if(!wide.matches){h.s.style.height='';h.tr.style.transform='';continue}
+  h.tr.style.transform='';
+  h.dist=Math.max(0,h.tr.scrollWidth-h.tw.clientWidth);
+  h.s.style.height=(innerHeight+h.dist)+'px'}}
+
+/* ---------- texte qui s'allume ---------- */
+const st=d.querySelector('.statement'),words=[...st.querySelectorAll('.w')];
+/* ---------- parallaxe ---------- */
+const pars=[...d.querySelectorAll('[data-par]')].map(el=>({el,img:el.querySelector('img'),k:+el.dataset.par}));
+const salonImgs=[...d.querySelectorAll('.sph img')];
+/* ---------- rideau final ---------- */
+const fin=d.getElementById('finale'),finC=[...fin.querySelectorAll('.curtain')];
+const bar=d.querySelector('.prog i'),topEl=d.getElementById('top');
+
+let ticking=false;
+function frame(){
+  ticking=false;
+  const y=scrollY,vh=innerHeight,max=root.scrollHeight-vh;
+  bar.style.setProperty('--pg',(y/max).toFixed(4));
+  topEl.classList.toggle('on',y>vh*.6);
+  // statement
+  {const r=st.getBoundingClientRect();const p=clamp((-r.top+vh*.15)/(r.height-vh*.9),0,1);const n=Math.round(p*words.length*1.08);
+   words.forEach((w,i)=>w.classList.toggle('on',i<n))}
+  // horizontaux
+  if(wide.matches)for(const h of hss){const r=h.s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+    const p=clamp(-r.top/(r.height-vh||1),0,1);h.tr.style.transform=`translate3d(${(-p*h.dist).toFixed(1)}px,0,0)`;
+    let best=0,bd=1e9;h.cards.forEach((c,i)=>{const cr=c.getBoundingClientRect();const dd=Math.abs(cr.left+cr.width/2-innerWidth*.55);if(dd<bd){bd=dd;best=i}});
+    if(best!==h.k){h.k=best;h.cards.forEach((c,i)=>c.classList.toggle('cur',i===best));h.cnt.textContent=String(best+1).padStart(2,'0');
+      if(current===h.s)tint(h.cards[best].dataset.c)}}
+  else for(const h of hss){h.cnt.textContent='01'}
+  // parallaxe
+  for(const p of pars){const r=p.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const o=(r.top+r.height/2-vh/2)/vh;p.img.style.transform=`translateY(${(o*-p.k).toFixed(2)}%) scale(1.14)`}
+  for(const im of salonImgs){const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const o=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translateY(${(o*-6).toFixed(2)}%) scale(1.12)`}
+  // rideau final
+  {const r=fin.getBoundingClientRect();const p=clamp((vh-r.top)/(vh*.85),0,1);const s=1-p*.965;finC.forEach(c=>c.style.transform=`scaleX(${s.toFixed(3)})`)}
+  // lumière sur mobile : suit la lecture
+  if(!fine.matches)lumFollow();
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{sizeHs();req()});
+addEventListener('load',()=>{sizeHs();req()});
+
+/* ---------- usages : accordéon ---------- */
+const acc=[...d.querySelectorAll('.acc-i')];
+function act(li){acc.forEach(x=>x.classList.toggle('act',x===li));tint(li.dataset.c1,li.dataset.c2)}
+acc.forEach(li=>{
+  li.addEventListener('mouseenter',()=>{if(fine.matches)act(li)});
+  li.addEventListener('click',()=>act(li));
+  li.addEventListener('focus',()=>act(li));
+  li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(li)}});
+});
+d.querySelector('.acc').addEventListener('mouseleave',untint);
+
+/* ---------- matières, références, lumière : teinte au survol ---------- */
+d.querySelectorAll('.smp,.pj,.lt').forEach(el=>{
+  el.addEventListener('mouseenter',()=>tint(el.dataset.c1));
+  el.addEventListener('focusin',()=>tint(el.dataset.c1));
+  el.addEventListener('mouseleave',untint);
+});
+
+/* ---------- carte visuelle : dispositifs ---------- */
+const demos=[...d.querySelectorAll('.demo')];
+demos.forEach(b=>{
+  b.classList.add('shut');
+  b.addEventListener('mouseenter',()=>{if(fine.matches)set(b,true)});
+  b.addEventListener('mouseleave',()=>{if(fine.matches)set(b,false)});
+  b.addEventListener('click',()=>{if(!fine.matches)set(b,!b.classList.contains('shut'))});
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(b,!b.classList.contains('shut'))}});
+});
+function set(b,v){b.classList.toggle('shut',v);b.setAttribute('aria-pressed',v)}
+const demoObs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const i=demos.indexOf(e.target);setTimeout(()=>set(e.target,false),calm.matches?0:700+i*380);demoObs.unobserve(e.target)}}},{threshold:.45});
+demos.forEach(b=>demoObs.observe(b));
+
+/* ---------- recherche de lumière : la lampe ---------- */
+const lum=d.getElementById('lumiere'),lts=[...lum.querySelectorAll('.lt')];
+function light(x,y){lum.style.setProperty('--mx',x+'px');lum.style.setProperty('--my',y+'px');
+  for(const t of lts){const r=t.querySelector('.lph').getBoundingClientRect(),lr=lum.getBoundingClientRect();
+    const cx=r.left-lr.left+r.width/2,cy=r.top-lr.top+r.height/2;const dd=Math.hypot(cx-x,cy-y);const k=clamp(1-dd/(Math.max(r.width,r.height)*1.1),0,1);
+    t.style.setProperty('--lb',(.42+.68*k).toFixed(3));t.style.setProperty('--lg',k.toFixed(3))}}
+lum.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=lum.getBoundingClientRect();light(e.clientX-r.left,e.clientY-r.top)});
+function lumFollow(){const r=lum.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;light(r.width*.5,innerHeight*.55-r.top)}
+lts.forEach(t=>t.style.setProperty('--lb',.5));
+
+/* ---------- salons : légère inclinaison ---------- */
+d.querySelectorAll('.sl .tilt').forEach(t=>{const ph=t.firstElementChild;
+  t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm.matches)return;const r=t.getBoundingClientRect();
+    ph.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*7).toFixed(2)+'deg');ph.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*6).toFixed(2)+'deg')});
+  t.addEventListener('pointerleave',()=>{ph.style.setProperty('--rx','0deg');ph.style.setProperty('--ry','0deg')});
+});
+
+/* ---------- pistes : onglets et planche / plan ---------- */
+const tabs=[...d.querySelectorAll('.pt')],panels=[...d.querySelectorAll('.pp')];
+function showTab(i){tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-selected',i===j)});
+  panels.forEach((p,j)=>{p.hidden=i!==j;p.classList.toggle('on',i===j)})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>showTab(i));
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;showTab(n);tabs[n].focus()}})});
+panels.forEach(p=>{const box=p.querySelector('.ppi'),bs=[...p.querySelectorAll('.seg button')];
+  bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.classList.toggle('on',x===b));box.dataset.v=b.dataset.v}))});
+
+/* ---------- plan et légende ---------- */
+const pf=d.querySelector('.planfig'),marks=[...pf.querySelectorAll('.mk')],leg=d.querySelector('.legend'),items=[...leg.querySelectorAll('li')];
+function hi(n){marks.forEach(m=>m.classList.toggle('on',m.dataset.n===n));items.forEach(li=>li.classList.toggle('on',li.dataset.n===n))}
+items.forEach(li=>{li.addEventListener('mouseenter',()=>hi(li.dataset.n));li.addEventListener('focus',()=>hi(li.dataset.n));li.addEventListener('click',()=>hi(li.dataset.n))});
+marks.forEach(m=>{m.addEventListener('mouseenter',()=>hi(m.dataset.n));m.addEventListener('focus',()=>hi(m.dataset.n));m.addEventListener('click',()=>hi(m.dataset.n))});
+leg.addEventListener('mouseleave',()=>hi(null));pf.addEventListener('mouseleave',()=>hi(null));
+const fbs=[...d.querySelectorAll('.filters button')];
+fbs.forEach(b=>b.addEventListener('click',()=>{fbs.forEach(x=>x.classList.toggle('on',x===b));pf.dataset.f=b.dataset.f;
+  leg.classList.remove('f-pro','f-perso');if(b.dataset.f!=='all')leg.classList.add('f-'+b.dataset.f)}));
+
+/* ---------- zoom sur les images ---------- */
+const lb=d.getElementById('lb'),lbi=lb.querySelector('img');
+d.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img[data-zoom]:not([data-nozoom])');
+  if(!im||im.closest('.lb'))return;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.classList.add('open')});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');if(!menu.hidden)setMenu(false)}});
+
+sizeHs();frame();
+}
+
+</script>
+</body>
+</html>
